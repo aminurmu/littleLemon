@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Menu</h1>
+<!--Begin col-->
+<div class="column">
+    <!-- Step 14: Create for loop -->
+    {% for item in menu %}
+    <p>
+        <a href="{% url 'menu_item' item.id %}">{{ item.name }}</a>
+        <span class="menu-price">
+            ${{ item.price }}
+        </span>
+    </p>
+    {% endfor %}
+    <!-- Step 14: End for loop -->
+</div>
+<!--End col-->
+{% endblock %}
